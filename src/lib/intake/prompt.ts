@@ -6,7 +6,7 @@ import { MODELS, PROVIDER_NAMES } from "@/data/models";
  * explains each section and what was tried before.
  */
 
-export const PROMPT_VERSION = "intake-v3";
+export const PROMPT_VERSION = "intake-v1";
 
 function catalogueTable(): string {
   return MODELS.map((m) => `- ${m.id} | ${m.name} | ${PROVIDER_NAMES[m.provider]} | ${m.role}`).join("\n");
