@@ -11,7 +11,16 @@ const REPO = "https://github.com/krrishverma1805-web/rightsize/blob/main";
  * The report. Pure render from the engine output, so the same component
  * serves the live result and the public share page.
  */
-export function Results({ result, workload }: { result: ReportResult; workload: Workload }) {
+export function Results({
+  result,
+  workload,
+  shared = false,
+}: {
+  result: ReportResult;
+  workload: Workload;
+  /** On the public page there is no lead form under the report. */
+  shared?: boolean;
+}) {
   const monthlySaving = result.currentCents - result.optimisedCents;
   const linesById = new Map(workload.lines.map((l) => [l.id, l]));
 
@@ -24,7 +33,9 @@ export function Results({ result, workload }: { result: ReportResult; workload: 
           <h3 className="text-base font-semibold">Your setup is already efficient</h3>
           <p className="mt-1 text-sm text-muted">
             We found less than $50 a month to save with the levers you control, so we won&apos;t pretend otherwise.
-            Leave your email below and we&apos;ll tell you when prices drop for the models you use.
+            {shared
+              ? "Run your own report to get price-drop alerts for your stack."
+              : "Leave your email below and we'll tell you when prices drop for the models you use."}
           </p>
         </div>
       ) : null}
@@ -38,8 +49,10 @@ export function Results({ result, workload }: { result: ReportResult; workload: 
           </h3>
           <p className="mt-2 max-w-2xl text-sm text-slate-200">
             Meterline&apos;s routing gateway applies the downgrade and routing for you, request by request, and its
-            committed-use capacity takes a further {Math.round(COMMITTED_DISCOUNT * 100)}% off list price. Book a call
-            below and a Meterline engineer will walk through this report with you.
+            committed-use capacity takes a further {Math.round(COMMITTED_DISCOUNT * 100)}% off list price.{" "}
+            {shared
+              ? "Run your own report to book a call with a Meterline engineer."
+              : "Book a call below and a Meterline engineer will walk through this report with you."}
           </p>
         </div>
       )}

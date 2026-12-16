@@ -59,7 +59,7 @@ async function Report({ params }: { params: PageProps<"/r/[id]">["params"] }) {
           Shared report created {created}. Contact details are never shown on public reports.
         </p>
       </div>
-      <Results result={report.result} workload={report.workload} />
+      <Results result={report.result} workload={report.workload} shared />
       <div className="rounded-2xl border border-brand/30 bg-brand-soft p-6">
         <h2 className="text-lg font-semibold">What would your bill look like?</h2>
         <p className="mt-1 text-sm text-muted">
