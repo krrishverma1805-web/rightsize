@@ -64,7 +64,7 @@ npm run docs:generate   # rewrite PRICING_SOURCES.md and MODEL_TIERS.md from src
 
 ### Deploy
 
-1. Create a Supabase project and run [`supabase/migrations/20261217000000_init.sql`](supabase/migrations/20261217000000_init.sql) in its SQL editor (or `supabase db push`).
+1. Create a Supabase project and run the files in [`supabase/migrations/`](supabase/migrations) in its SQL editor, oldest first (or `supabase db push`).
 2. Create a Resend API key and verify a sending domain or address.
 3. Import the GitHub repo into Vercel (framework preset: Next.js, no build settings to change), add the variables above, and deploy. Every push to `main` redeploys.
 4. Set a hard monthly budget on the LLM provider account as a second line of defence behind the in-app daily cap.
