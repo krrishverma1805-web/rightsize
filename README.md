@@ -4,7 +4,7 @@
 
 Rightsize is a free web app for engineers and founders paying for LLM APIs. You describe your workload in plain English or fill in a short form, and it shows what you spend today, which cheaper models still meet your quality bar for each task, and how much prompt caching, batch pricing and routing would save, monthly and annually, on a report you can share. It was built for Meterline (a fictional company that sells committed-use LLM capacity), for whom it doubles as a lead-generation tool.
 
-- **Live:** _deployment URL added here once live_
+- **Live:** https://rightsize-three.vercel.app
 - **Demo video:** _link added on day 5_
 - **Source of every price:** [PRICING_SOURCES.md](PRICING_SOURCES.md) · **Why each model is in its tier:** [MODEL_TIERS.md](MODEL_TIERS.md)
 
