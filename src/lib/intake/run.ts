@@ -75,7 +75,10 @@ export async function runIntake(body: unknown, deps: IntakeDeps): Promise<Result
     });
 
     if (!response.ok) {
-      console.error("intake upstream error", response.status);
+      // The provider's error text says why (bad key, unknown model, bad
+      // parameter). It never echoes the key or the user's description.
+      const detail = (await response.text().catch(() => "")).slice(0, 300);
+      console.error("intake upstream error", response.status, detail);
       return fail(502, "upstream_error", `The parser is unavailable right now. ${FALLBACK}`);
     }
 
