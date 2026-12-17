@@ -1,6 +1,6 @@
 # Tests
 
-39 automated tests in 6 files, all under `tests/`, run with [Vitest](https://vitest.dev). No network, no database and no API key are needed: the LLM endpoint is a mocked `fetch` and storage is the in-memory store.
+40 automated tests in 6 files, all under `tests/`, run with [Vitest](https://vitest.dev). No network, no database and no API key are needed: the LLM endpoint is a mocked `fetch` and storage is the in-memory store.
 
 ## How to run
 
@@ -30,7 +30,7 @@ CI (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run typecheck`, `npm t
 | says so honestly when there is little to save | Under $50/month flips `efficient` and keeps the Meterline pitch off |
 | **lever savings sum to today minus optimised, to the cent, for 500 random workloads** | **The no-double-counting invariant.** For random lines across every model, task and quality setting, each lever's saving is ≥ 0, the five savings sum exactly to (today − with Meterline), the four self-serve savings sum exactly to (today − optimised), every downgrade target meets the line's tier and every routing target is at least Basic |
 
-## Validating LLM output: `tests/intake.test.ts` (13 tests)
+## Validating LLM output: `tests/intake.test.ts` (14 tests)
 
 | Test | What it proves |
 | --- | --- |
@@ -42,6 +42,7 @@ CI (`.github/workflows/ci.yml`) runs `npm run lint`, `npm run typecheck`, `npm t
 | reports 'disabled' with AI turned off and never calls the model | `INTAKE_ENABLED=false` (or missing config) → manual form, no fetch |
 | treats schema-invalid model output exactly like a failed call | Returns `invalid_output`; spend is settled to the real token usage |
 | returns the validated lines on success | Hits `/chat/completions` with `response_format: json_object` |
+| asks gpt-oss on Groq for short reasoning and caps completion tokens | Groq requests send `reasoning_effort: low` and `max_completion_tokens`, never `max_tokens` |
 | falls back on a timeout and keeps the full reservation | A timeout returns `timeout` and the worst-case cost stays counted |
 | refuses before calling the model once the daily cap would be exceeded | `cap_reached` with no fetch at all |
 | rate limits one visitor without affecting another | 4th call in a minute from one IP is refused; another IP still works |

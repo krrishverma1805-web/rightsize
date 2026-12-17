@@ -116,10 +116,14 @@ interface ChatCompletion {
 }
 
 function requestBody(config: IntakeConfig, description: string) {
-  // OpenAI's current models take max_completion_tokens; every other
-  // OpenAI-compatible endpoint we support takes max_tokens.
-  const limit =
-    config.model.provider === "openai" ? { max_completion_tokens: MAX_OUTPUT_TOKENS } : { max_tokens: MAX_OUTPUT_TOKENS };
+  // OpenAI and Groq document max_completion_tokens; the other
+  // OpenAI-compatible endpoints we support take max_tokens.
+  const usesCompletionTokens = config.model.provider === "openai" || config.model.provider === "groq";
+  const limit = usesCompletionTokens ? { max_completion_tokens: MAX_OUTPUT_TOKENS } : { max_tokens: MAX_OUTPUT_TOKENS };
+  // Groq's models in the catalogue are gpt-oss, which reasons before it
+  // answers, and the reasoning counts toward the token limit. Filling in a
+  // form needs little of it, so keep it short and leave room for the JSON.
+  const reasoning = config.model.provider === "groq" ? { reasoning_effort: "low" } : {};
   return {
     model: config.model.apiId,
     messages: [
@@ -129,5 +133,6 @@ function requestBody(config: IntakeConfig, description: string) {
     response_format: { type: "json_object" },
     temperature: 0,
     ...limit,
+    ...reasoning,
   };
 }

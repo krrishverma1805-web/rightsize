@@ -116,6 +116,15 @@ describe("intake fallback paths", () => {
     expect(JSON.parse(init.body).response_format).toEqual({ type: "json_object" });
   });
 
+  it("asks gpt-oss on Groq for short reasoning and caps completion tokens", async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(completion(JSON.stringify(validOutput)));
+    const groq = { ...config, model: getModel("groq-gpt-oss-120b") };
+    await runIntake(body, { config: groq, store: new MemoryStore(), fetchImpl, clientKey: "k" });
+    const sent = JSON.parse(fetchImpl.mock.calls[0][1].body);
+    expect(sent).toMatchObject({ model: "openai/gpt-oss-120b", reasoning_effort: "low", max_completion_tokens: 1500 });
+    expect(sent).not.toHaveProperty("max_tokens");
+  });
+
   it("falls back on a timeout and keeps the full reservation", async () => {
     const store = new MemoryStore();
     const fetchImpl = vi.fn().mockRejectedValue(new DOMException("timed out", "TimeoutError"));

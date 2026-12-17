@@ -43,7 +43,7 @@ Every environment variable is optional locally: without a database the app uses 
 ```bash
 npm run lint        # ESLint
 npm run typecheck   # route types + tsc --noEmit
-npm test            # 39 Vitest tests, see TESTS.md
+npm test            # 40 Vitest tests, see TESTS.md
 npm run build       # production build
 npm run docs:generate   # rewrite PRICING_SOURCES.md and MODEL_TIERS.md from src/data/models.ts
 ```
@@ -53,7 +53,7 @@ npm run docs:generate   # rewrite PRICING_SOURCES.md and MODEL_TIERS.md from src
 | Variable | Needed for | Notes |
 | --- | --- | --- |
 | `INTAKE_ENABLED` | AI intake | `false` switches the AI off; everything else keeps working |
-| `INTAKE_MODEL` | AI intake | A catalogue id from `src/data/models.ts` (e.g. `deepseek-flash`); its price drives the spend cap |
+| `INTAKE_MODEL` | AI intake | A catalogue id from `src/data/models.ts` (e.g. `groq-gpt-oss-120b`); its price drives the spend cap |
 | `INTAKE_BASE_URL` | AI intake | Any OpenAI-compatible base URL for that model's provider |
 | `INTAKE_API_KEY` | AI intake | Server-only. Never prefixed `NEXT_PUBLIC_` |
 | `LLM_DAILY_CAP_USD` | AI intake | Default 4. Clamped in code to at most 5 |
